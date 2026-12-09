@@ -24,7 +24,7 @@
       <h1>社内規程のミニハンズオン</h1>
       <p class="lead">規程の有無と検索回数を変えて、どの条件なら回答できるかを確かめます。</p>
       <p class="lab-question"><strong>質問</strong> 「試用期間中に特別休暇を取れますか？」</p>
-      <p>手順1〜4では、ブラウザが固定ルールで検索・回答・保留を再現します。手順を選んで「模擬実行する」を押します。手順5では、普段使うAIチャットに実際に入力して回答を比べます。</p>
+      <p>手順1〜4では、ブラウザが固定ルールで検索・回答・保留を再現します。手順を選ぶと実行条件が切り替わります。手順4の応用では自分で条件を変え、実行経路と結果を比べます。手順5では、作った入力を普段使うAIチャットで試します。</p>
     </div>
 
     <div class="lab-layout">
@@ -67,16 +67,17 @@
           <h2 id="step-search-twice-title" tabindex="-1">検索2回で根拠を見つける</h2>
           <p>最初に渡す規程はありません。検索を2回まで許可します。手順3から変えるのは検索上限だけです。再検索が起きたか、回答がどう変わったかを見ます。</p>
           <p class="lab-expected"><strong>確認する結果</strong> 総則に続いて第3条が見つかります。所属長の承認があれば取得できると回答し、出典を表示します。</p>
+          <p><strong>応用</strong> 最初の結果を「比較に残す」で保存します。次に、検索できる規程を「総則のみ」に変え、上限は2回のまま実行します。どちらも検索は2回です。比較欄で、根拠を見つけて回答した場合と、2回目でも条文が見つからず上限で保留した場合の停止理由を比べます。</p>
           <p class="lab-concepts"><strong>ここで試す設計</strong> <a href="foundations.html#loop-design">ループ設計</a>では、何回検索し、なぜ止まったかを実行経過で確認します。<a href="foundations.html#graph-design">グラフ設計</a>では、1回目の検索後も根拠が足りず、再検索で根拠を得て回答へ進む経路を<a href="foundations.html#flow">処理の図</a>でたどります。</p>
         </section>
 
         <section id="step-chat" class="lab-step" aria-labelledby="step-chat-title">
           <h2 id="step-chat-title" tabindex="-1">AIチャットで指示と資料を比べる</h2>
-          <p>同じモデルで毎回新しいチャットを開きます。Web検索の切り替えがあればオフにします。AとBでは渡す資料だけ、BとCでは出典を求める指示だけを変えます。</p>
+          <p>同じモデルで毎回新しいチャットを開きます。Web検索の切り替えがあればオフにします。A・B・Cのケースを選ぶと入力文が切り替わります。「入力をコピー」を押して、同じモデルの新しいチャットに貼り付けて送ります。AとBでは渡す資料だけ、BとCでは出典を求める指示だけが変わります。</p>
           <ol class="lab-chat-instructions" type="A">
-            <li><strong>規程なし</strong>。下の文章をコピーし、「［ここに規程を入れる。最初は空欄］」の行を削除して送ります。</li>
-            <li><strong>規程あり</strong>。ひな形をもう一度コピーし、規程欄の行を下にある架空の第3条の全文に置き換えて送ります。</li>
-            <li><strong>規程あり、出典の指示なし</strong>。Bで送った文章から「根拠がある場合は、出典の規程名と条番号を添えてください。」の一文だけを削除して送ります。</li>
+            <li><strong>規程なし</strong>。規程欄は空です。</li>
+            <li><strong>規程あり</strong>。規程欄には架空の第3条が入ります。</li>
+            <li><strong>規程あり、出典の指示なし</strong>。Bと同じ規程を渡し、出典を求める指示を外した入力です。</li>
           </ol>
           <div class="lab-expected">
             <strong>確認する結果</strong>
@@ -86,7 +87,21 @@
             </ul>
           </div>
           <p class="lab-concepts"><strong>ここで試す設計</strong> AとBは<a href="foundations.html#context-engineering">コンテキストエンジニアリング</a>、BとCは<a href="foundations.html#prompt-engineering">プロンプトエンジニアリング</a>です。</p>
-        <pre><code>以下の「規程」だけを根拠に、質問に日本語で答えてください。
+          <div class="prompt-editor" id="prompt-editor" hidden>
+            <label for="prompt-case">AIチャットに送るケース</label>
+            <select id="prompt-case">
+              <option value="A">A　規程なし</option>
+              <option value="B">B　第3条あり</option>
+              <option value="C">C　第3条あり、出典の指示なし</option>
+            </select>
+            <label for="prompt-text">AIチャットに送る文章</label>
+            <textarea id="prompt-text" rows="10"></textarea>
+            <p>文章はここで編集できます。ケースを選び直すと、そのケースの初期文に戻ります。</p>
+            <button class="button" type="button" id="copy-prompt">入力をコピー</button>
+            <p id="copy-status" role="status"></p>
+          </div>
+          <p id="prompt-fallback">JavaScript を使わない場合は、下のひな形をコピーします。Aは規程欄の例示行を削除し、Bはその行を第3条に差し替え、CはBから出典を求める一文を削除します。</p>
+          <pre id="prompt-template"><code>以下の「規程」だけを根拠に、質問に日本語で答えてください。
 根拠がある場合は、出典の規程名と条番号を添えてください。
 根拠が足りない場合は「この資料からは判断できません」と伝え、
 総務窓口を案内してください。
@@ -96,44 +111,62 @@
 
 質問
 試用期間中に特別休暇を取れますか？</code></pre>
-        <p><strong>差し替える規程（架空）</strong>　特別休暇規程 第3条。試用期間中の社員も、所属長の承認を得て特別休暇を取得できる。</p>
+          <p><strong>差し替える規程（架空）</strong>　特別休暇規程 第3条。試用期間中の社員も、所属長の承認を得て特別休暇を取得できる。</p>
         </section>
 
         <noscript><p>模擬実行には JavaScript が必要です。手順と期待される結果はこのページで読めます。</p></noscript>
         <div class="lab-workbench" id="lab-workbench" hidden>
           <form id="lab-form" aria-labelledby="lab-workbench-title">
             <h2 class="lab-workbench-title" id="lab-workbench-title">模擬実行</h2>
-            <p id="lab-conditions"></p>
-            <details id="lab-options">
-              <summary>条件を変更する（任意）</summary>
-              <fieldset aria-label="実行条件">
-                <div class="fields">
-                  <label for="initial-doc">最初に渡す規程</label>
-                  <select id="initial-doc" name="initial-doc">
-                    <option value="none">文書なし</option>
-                    <option value="general">就業規則 総則</option>
-                    <option value="leave">特別休暇規程 第3条</option>
-                  </select>
-                  <label for="allow-search">規程検索ツール</label>
-                  <select id="allow-search" name="allow-search">
-                    <option value="no">許可しない</option>
-                    <option value="yes">許可する</option>
-                  </select>
-                  <label for="max-searches">検索の上限</label>
-                  <select id="max-searches" name="max-searches" disabled>
-                    <option value="1">1回</option>
-                    <option value="2">2回</option>
-                  </select>
-                </div>
-              </fieldset>
-            </details>
+            <fieldset>
+              <legend>実行条件</legend>
+              <div class="fields">
+                <label for="initial-doc">最初に渡す規程</label>
+                <select id="initial-doc" name="initial-doc">
+                  <option value="none">文書なし</option>
+                  <option value="general">就業規則 総則</option>
+                  <option value="leave">特別休暇規程 第3条</option>
+                </select>
+                <label for="allow-search">規程検索ツール</label>
+                <select id="allow-search" name="allow-search">
+                  <option value="no">許可しない</option>
+                  <option value="yes">許可する</option>
+                </select>
+                <label for="max-searches">検索の上限</label>
+                <select id="max-searches" name="max-searches" disabled>
+                  <option value="1">1回</option>
+                  <option value="2">2回</option>
+                </select>
+                <label for="search-corpus">検索できる規程</label>
+                <select id="search-corpus" name="search-corpus" disabled>
+                  <option value="complete">総則と第3条</option>
+                  <option value="general-only">総則のみ</option>
+                </select>
+              </div>
+            </fieldset>
             <button class="button" type="submit">模擬実行する</button>
           </form>
           <div class="result" aria-live="polite" aria-atomic="true">
             <h3 id="result-title">実行結果</h3>
-            <p id="result-answer">実行すると、回答または保留の理由が表示されます。</p>
-            <ol id="result-trace" class="trace" hidden></ol>
+            <p id="result-answer">実行すると、回答とその経路が表示されます。</p>
+            <div id="result-path-section" hidden>
+              <h4>実行経路</h4>
+              <ol id="result-path" class="execution-path"></ol>
+            </div>
+            <div id="result-trace-section" hidden>
+              <h4>検索と判断の記録</h4>
+              <ol id="result-trace" class="trace" hidden></ol>
+            </div>
+            <button class="lab-quiet" id="save-run" type="button" hidden>比較に残す</button>
           </div>
+
+          <section class="lab-comparison" id="lab-comparison" aria-labelledby="lab-comparison-title" hidden>
+            <h3 id="lab-comparison-title">実行結果を比べる</h3>
+            <p>「比較元」は残しておいた結果です。条件を選び直して実行すると、「今回の実行」に新しい結果が並びます。</p>
+            <div class="comparison-columns" id="comparison-columns"></div>
+            <button class="lab-quiet" type="button" id="clear-run">比較を解除</button>
+            <p id="comparison-status" role="status"></p>
+          </section>
         </div>
 
         <nav id="lab-pager" class="lab-pager" aria-label="前後の手順" hidden>
