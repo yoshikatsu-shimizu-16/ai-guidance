@@ -699,3 +699,36 @@ footer {
   .lab-intro { margin-bottom: var(--space-xl); }
   .lab-intro h1 { font-size: clamp(1.65rem, 7vw, 2rem); }
 }
+
+.harness-steps > section + section {
+  padding-top: var(--space-lg);
+  border-top: var(--rule-hair) solid var(--color-rule-2);
+}
+
+.harness-steps ol, .workshop-tools, .workshop-sources ul {
+  padding-inline-start: var(--space-lg);
+  margin-block: var(--space-md);
+}
+
+.harness-steps li + li, .workshop-sources li + li { margin-top: var(--space-xs); }
+.workshop-sources { margin-block: var(--space-xl); }
+
+.workshop-table {
+  width: 100%;
+  margin-block: var(--space-lg);
+  border-collapse: collapse;
+  background: var(--color-sheet);
+  text-align: start;
+}
+
+.workshop-table th, .workshop-table td {
+  padding: var(--space-sm);
+  text-align: start;
+  vertical-align: top;
+  border-bottom: var(--rule-hair) solid var(--color-rule);
+}
+
+.workshop-table thead th { border-bottom: var(--rule-bar) solid var(--color-rule-2); }
+.workshop-table tbody th { width: 25%; }
+.workshop-hint { margin-top: var(--space-lg); }
+.workshop-hint summary { cursor: pointer; text-decoration: underline; text-decoration-color: var(--color-accent); }

@@ -12,7 +12,7 @@ const rules = {
 };
 
 const steps = [...document.querySelectorAll(".lab-step")];
-const stepLinks = [...document.querySelectorAll(".lab-toc a")];
+const stepLinks = [...document.querySelectorAll(".lab-toc ol a")];
 const progress = document.querySelector("#lab-progress");
 const pager = document.querySelector("#lab-pager");
 const previous = document.querySelector("#lab-previous");

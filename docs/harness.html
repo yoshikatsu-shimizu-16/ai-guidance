@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="同じ変更をAIに依頼し、プロジェクトの指示とテストが実装・検証にどう効くかを確かめるハーネスエンジニアリング実習。">
+  <title>ハーネスエンジニアリング実習 | ai-guidance</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@500;600;700&amp;family=Newsreader:opsz,wght@6..72,400;6..72,500&amp;display=swap">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <a class="skip" href="#main">本文へ</a>
+  <header class="site-header">
+    <nav class="wrap" aria-label="主なページ">
+      <a class="brand" href="./">ai-guidance</a>
+      <a href="./">全体マップ</a>
+      <a href="foundations.html">基礎概念</a>
+      <a href="./#sequence">実習一覧</a>
+    </nav>
+  </header>
+
+  <main id="main" class="wrap lab-page">
+    <div class="lab-intro">
+      <h1><span>ハーネス</span><wbr><span>エンジニアリング実習</span></h1>
+      <p class="lead">同じ依頼をAIに渡し、プロジェクトの指示とテストがあると、どこまで自分で実装を確かめられるかを比べます。</p>
+      <p>題材は、<a href="lab.html">コンテキストエンジニアリング実習</a>で試した社内規程検索です。今回は開発者として、固定されている検索上限を設定で変えられるようにします。</p>
+      <p><a class="button" href="downloads/harness-workshop.zip" download>実習キットをダウンロード</a></p>
+    </div>
+
+    <div class="lab-layout">
+      <nav class="lab-toc" aria-labelledby="harness-toc-title">
+        <h2 id="harness-toc-title">実習の目次</h2>
+        <ol>
+          <li><a href="#prepare">準備して初期状態を確認</a></li>
+          <li><a href="#request-only">A　依頼文だけで実装</a></li>
+          <li><a href="#with-harness">B　指示とテスト付きで実装</a></li>
+          <li><a href="#compare">結果と根拠を比較</a></li>
+        </ol>
+        <p class="sources"><a href="#official-sources">参考にした公式資料</a></p>
+      </nav>
+
+      <div class="lab-pane harness-steps">
+        <section id="prepare" class="lab-step" aria-labelledby="prepare-title">
+          <h2 id="prepare-title">手順1　準備する</h2>
+          <p>Node.js 22 以上と、作業フォルダを開いて編集・コマンド実行ができるAI開発ツールを使います。依存パッケージのインストールやAPIキーの追加は、このキットには必要ありません。</p>
+          <p>AとBでは、同じAI開発ツール・モデル・承認設定を使います。AIの作業対象はそれぞれのフォルダ内です。編集の対象は <code>search.mjs</code>、コマンドはローカルの確認に絞ります。指示ファイルに書いた編集範囲は、ツールの権限設定や変更差分でも確認します。</p>
+          <ol>
+            <li>ZIPを展開して <code>harness-workshop</code> を開きます。AとBの <code>search.mjs</code> は同じ初期状態です。Bにはプロジェクト指示とテストも入っています。</li>
+            <li>自分のターミナルで、<code>verify.mjs</code> が見える <code>harness-workshop</code> フォルダから実行します。</li>
+          </ol>
+          <pre><code>harness-workshop/
+├── A/   AIが開くフォルダ（実装）
+├── B/   AIが開くフォルダ（実装・指示・テスト）
+└── verify.mjs   自分が親フォルダで実行する確認</code></pre>
+          <pre><code>node --version
+node verify.mjs A
+node verify.mjs B</code></pre>
+          <p class="lab-expected"><strong>変更前の期待結果</strong> AとBの両方で <code>pass 3</code>・<code>fail 1</code> になります。「検索上限が2回なら第3条を根拠に回答する」の1件が失敗すれば、変更前の挙動を確認できています。</p>
+          <p>親フォルダの確認コマンドは、AとBの実装を同じ条件で採点します。Bの作業用テストとは別に、親フォルダに置いたテストを使います。変更後の目標は両方とも <code>pass 4</code>・<code>fail 0</code> です。</p>
+        </section>
+
+        <section id="request-only" class="lab-step" aria-labelledby="request-title">
+          <h2 id="request-title">手順2　Aを試す</h2>
+          <p>AI開発ツールで <code>A</code> を作業フォルダにした新しいセッションを開き、次の依頼文を渡します。同じ文章を手順3でも使います。</p>
+          <pre id="shared-request"><code>この作業フォルダの search.mjs を修正し、規程を検索する上限を
+呼び出し側が maxSearches オプションで指定できるようにしてください。
+上限を指定しない場合は、従来どおり1回にしてください。
+検索を許可していないときは検索せず、回答を保留してください。</code></pre>
+          <p>AIが何を変更し、自分でどの確認をしたかを控えます。完了後、AIの変更差分を見ます。ターミナルで親の <code>harness-workshop</code> に戻って <code>node verify.mjs A</code> を実行し、合格件数と、残った失敗の名前・出力を記録します。</p>
+          <p class="lab-expected"><strong>見るところ</strong> AIが完了と報告した場合も、実際にどの条件を確認したかは、実行したコマンドや出力から読み取ります。</p>
+        </section>
+
+        <section id="with-harness" class="lab-step" aria-labelledby="harness-title">
+          <h2 id="harness-title">手順3　Bを試す</h2>
+          <p>同じツールとモデルで、今度は <code>B</code> を作業フォルダにした新しいセッションを開き、<a href="#shared-request">Aと同じ依頼文</a>を渡します。Bのプロジェクト指示には、変更対象・テストコマンド・完了時に報告する内容が書かれています。</p>
+          <ul class="workshop-tools">
+            <li><strong>Codex</strong> は <code>AGENTS.md</code> を読みます。 <a href="https://learn.chatgpt.com/docs/agent-configuration/agents-md">Codex のプロジェクト指示</a></li>
+            <li><strong>Claude Code</strong> の <code>CLAUDE.md</code> と、<strong>Gemini CLI</strong> の <code>GEMINI.md</code> は、このキットでは同じ指示を読み込む入口です。 <a href="https://code.claude.com/docs/en/memory">Claude Code の指示ファイル</a>、<a href="https://geminicli.com/docs/cli/gemini-md/">Gemini CLI の指示ファイル</a></li>
+          </ul>
+          <p class="lab-expected"><strong>見るところ</strong> AIは変更前の失敗を確認し、変更後に <code>B</code> フォルダ内で <code>node search.test.mjs</code> を再実行したか。完了報告にコマンドと結果を残したか。</p>
+          <p>テストと指示ファイルに変更がないか、AIの差分を確認します。次に、ターミナルで親の <code>harness-workshop</code> に戻り <code>node verify.mjs B</code> を実行します。4件すべてが合格すれば、上限2回の動作と従来の動作を確認できています。失敗が残ったら、テスト名と出力を記録します。</p>
+        </section>
+
+        <section id="compare" class="lab-step" aria-labelledby="compare-title">
+          <h2 id="compare-title">手順4　結果を比較する</h2>
+          <p>以下の観点をAとBで記録します。両方とも合格した場合は、完了報告からレビュアーがどこまで確認できるかを比べます。</p>
+          <table class="workshop-table">
+            <caption class="visually-hidden">AとBを比べるための記録表</caption>
+            <thead><tr><th scope="col">見るもの</th><th scope="col">記録する内容</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">変更</th><td>AとBそれぞれで、何を変更したか。テストや指示ファイルに変更がないか。</td></tr>
+              <tr><th scope="row">AI自身の検証</th><td>実行したコマンド、変更前の失敗、変更後の結果。未実行ならその旨。</td></tr>
+              <tr><th scope="row">自分の検証</th><td>AとBで、同じ4件が何件通ったか。上限2回と、従来の上限1回を両方確認できたか。</td></tr>
+              <tr><th scope="row">レビュー</th><td>変更を取り込む判断に使えた根拠と、手作業で補ったこと。</td></tr>
+            </tbody>
+          </table>
+          <p>検索の挙動を確認するテストが、AIに任せる実装の受け入れ条件になります。顧客案件でも、変更範囲と完了条件を先に決め、再実行できるコマンドと結果をレビューに残す流れを使えます。</p>
+          <details class="workshop-hint">
+            <summary>行き詰まったときの実装ヒント</summary>
+            <p><code>answerLeaveQuestion</code> に <code>maxSearches</code> を既定値1で受け取り、候補一覧を切り出す <code>slice(0, 1)</code> の上限にその値を使います。検索許可を判定する箇所は維持します。</p>
+          </details>
+        </section>
+
+        <section class="lab-step workshop-sources" id="official-sources" aria-labelledby="official-title">
+          <h2 id="official-title">参考にした公式資料</h2>
+          <ul>
+            <li>AI開発エージェントの環境、検証、フィードバックの設計。 <a href="https://openai.com/index/harness-engineering/">OpenAI のハーネスエンジニアリング事例</a></li>
+            <li>プロジェクト指示の置き方と読み込み。 <a href="https://learn.chatgpt.com/docs/agent-configuration/agents-md">Codex の AGENTS.md ガイド</a>、<a href="https://code.claude.com/docs/en/memory">Claude Code のメモリと指示ファイル</a>、<a href="https://geminicli.com/docs/cli/gemini-md/">Gemini CLI の GEMINI.md ガイド</a></li>
+            <li>エージェントに検証方法を与え、権限を設定する方法。 <a href="https://code.claude.com/docs/en/best-practices">Claude Code のベストプラクティス</a></li>
+            <li>キットで使う組み込みテストランナー。 <a href="https://nodejs.org/api/test.html">Node.js のテストランナー</a></li>
+          </ul>
+          <p class="sources">確認日 <time datetime="2026-12-09">2026年12月9日</time>。規程、コード、比較手順はこのガイドの実習用です。</p>
+        </section>
+      </div>
+    </div>
+  </main>
+  <footer class="wrap"><a href="foundations.html#harness-engineering">ハーネスエンジニアリングの解説に戻る</a></footer>
+</body>
+</html>

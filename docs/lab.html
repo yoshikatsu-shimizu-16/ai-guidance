@@ -16,7 +16,7 @@
       <a class="brand" href="./">ai-guidance</a>
       <a href="./">全体マップ</a>
       <a href="foundations.html">基礎概念</a>
-      <a href="lab.html" aria-current="page">ハンズオン</a>
+      <a href="./#sequence">実習一覧</a>
     </nav>
   </header>
   <main id="main" class="wrap lab-page">
@@ -37,6 +37,7 @@
           <li><a href="#step-search-twice">検索2回で根拠を見つける</a></li>
           <li><a href="#step-chat">AIチャットで比較する</a></li>
         </ol>
+        <p class="sources"><a href="#official-sources">参考にした公式資料</a></p>
       </nav>
 
       <div class="lab-pane">
@@ -173,6 +174,17 @@
           <a id="lab-previous" href="#step-hold">前の手順</a>
           <a id="lab-next" href="#step-document">次の手順</a>
         </nav>
+        <section class="workshop-sources" id="official-sources" aria-labelledby="lab-official-title">
+          <h2 id="lab-official-title">参考にした公式資料</h2>
+          <ul>
+            <li>手順1・2・5で扱う、モデルが参照する情報の選び方。 <a href="https://www.anthropic.com/research/effective-context-engineering-for-ai-agents">Anthropic のコンテキストエンジニアリング</a></li>
+            <li>文書検索と取得した資料の利用の参考例。手順3・4は用意済みの検索結果をブラウザで再現します。 <a href="https://aistudio.google.com/docs/file-search">Google の File Search</a></li>
+            <li>手順3・4の処理分岐と、終了条件を持つ繰り返し。 <a href="https://docs.cloud.google.com/architecture/choose-design-pattern-agentic-ai-system">Google Cloud のエージェント設計パターン</a></li>
+            <li>手順5の発展で、実際のAIチャットに渡す指示と回答形式。 <a href="https://developers.openai.com/api/docs/guides/prompt-engineering">OpenAI のプロンプトエンジニアリング</a>、<a href="https://aistudio.google.com/docs/prompting-strategies">Google のプロンプト設計</a></li>
+          </ul>
+          <p class="sources">確認日 <time datetime="2026-12-09">2026年12月9日</time>。規程と検索結果は、このガイドの模擬実行用に用意したものです。</p>
+        </section>
+        <p><a href="harness.html">次は開発側のハーネス実習へ</a></p>
       </div>
     </div>
   </main>
