@@ -383,6 +383,7 @@ figcaption {
 }
 
 .lab-intro h1 { font-size: var(--text-section); }
+.lab-intro h1 span { white-space: nowrap; }
 .lab-intro p { margin-top: var(--space-md); }
 
 .lab-question {
@@ -696,4 +697,5 @@ footer {
   .site-header .brand { flex-basis: 100%; }
   .lab-page { padding-top: var(--space-xl); }
   .lab-intro { margin-bottom: var(--space-xl); }
+  .lab-intro h1 { font-size: clamp(1.65rem, 7vw, 2rem); }
 }

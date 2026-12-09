@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="社内規程の模擬検索を使い、回答・保留・再検索を一手順ずつ試す。">
-  <title>社内規程に答えるミニハンズオン | ai-guidance</title>
+  <meta name="description" content="社内規程の有無や検索条件を変え、回答がどう変わるかを確かめるコンテキストエンジニアリング実習。">
+  <title>コンテキストエンジニアリング実習 | ai-guidance</title>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@500;600;700&amp;family=Newsreader:opsz,wght@6..72,400;6..72,500&amp;display=swap">
   <link rel="stylesheet" href="assets/style.css">
   <script src="assets/lab.js" defer></script>
@@ -16,15 +16,15 @@
       <a class="brand" href="./">ai-guidance</a>
       <a href="./">全体マップ</a>
       <a href="foundations.html">基礎概念</a>
-      <a href="lab.html" aria-current="page">ミニハンズオン</a>
+      <a href="lab.html" aria-current="page">ハンズオン</a>
     </nav>
   </header>
   <main id="main" class="wrap lab-page">
     <div class="lab-intro">
-      <h1>社内規程のミニハンズオン</h1>
-      <p class="lead">規程の有無と検索回数を変えて、どの条件なら回答できるかを確かめます。</p>
+      <h1><span>コンテキスト</span><wbr><span>エンジニアリング実習</span></h1>
+      <p class="lead">同じ質問でも、AIに渡す規程や検索で見つかる資料が変わると、回答はどう変わるか。架空の社内規程で確かめます。</p>
       <p class="lab-question"><strong>質問</strong> 「試用期間中に特別休暇を取れますか？」</p>
-      <p>手順1〜4では、ブラウザが固定ルールで検索・回答・保留を再現します。手順を選ぶと実行条件が切り替わります。手順4の応用では自分で条件を変え、実行経路と結果を比べます。手順5では、作った入力を普段使うAIチャットで試します。</p>
+      <p>手順1〜4では、ブラウザが固定ルールで検索・回答・保留を再現します。手順を選ぶと実行条件が切り替わります。手順4の応用では自分で条件を変え、実行経路と結果を比べます。手順5では、普段使うAIチャットで資料を変える比較を行い、発展として指示だけを変える比較も試します。</p>
     </div>
 
     <div class="lab-layout">
@@ -35,7 +35,7 @@
           <li><a href="#step-document">該当条文を渡して答える</a></li>
           <li><a href="#step-search-once">検索1回で止める</a></li>
           <li><a href="#step-search-twice">検索2回で根拠を見つける</a></li>
-          <li><a href="#step-chat">AIチャットで指示と資料を比べる</a></li>
+          <li><a href="#step-chat">AIチャットで比較する</a></li>
         </ol>
       </nav>
 
@@ -73,7 +73,7 @@
 
         <section id="step-chat" class="lab-step" aria-labelledby="step-chat-title">
           <h2 id="step-chat-title" tabindex="-1">AIチャットで指示と資料を比べる</h2>
-          <p>同じモデルで毎回新しいチャットを開きます。Web検索の切り替えがあればオフにします。A・B・Cのケースを選ぶと入力文が切り替わります。「入力をコピー」を押して、同じモデルの新しいチャットに貼り付けて送ります。AとBでは渡す資料だけ、BとCでは出典を求める指示だけが変わります。</p>
+          <p>同じモデルで毎回新しいチャットを開きます。Web検索の切り替えがあればオフにします。A・B・Cのケースを選ぶと入力文が切り替わります。「入力をコピー」を押して、同じモデルの新しいチャットに貼り付けて送ります。AとBで、渡す資料の効果を見ます。BとCは発展です。資料は同じまま、出典を求める指示だけを変えます。</p>
           <ol class="lab-chat-instructions" type="A">
             <li><strong>規程なし</strong>。規程欄は空です。</li>
             <li><strong>規程あり</strong>。規程欄には架空の第3条が入ります。</li>
