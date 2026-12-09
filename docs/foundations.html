@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="プロンプト、コンテキスト、ハーネス、ループ、グラフを社内規程検索のミニハンズオンで学ぶ。">
+  <meta name="description" content="プロンプト・コンテキスト・ハーネスのエンジニアリングと、ループ・グラフの設計を社内規程の実習で学ぶ。">
   <title>5つの基礎概念とミニハンズオン | ai-guidance</title>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@500;600;700&amp;family=Newsreader:opsz,wght@6..72,400;6..72,500&amp;display=swap">
   <link rel="stylesheet" href="assets/style.css">
@@ -26,7 +26,7 @@
         <div class="section-links">
           <a class="button" href="lab.html">ミニハンズオン</a>
           <nav aria-label="このページの目次">
-            <a href="#concepts">5つの用語</a>
+            <a href="#concepts">5つの設計概念</a>
             <a href="#flow">処理の図</a>
             <a href="#development">開発での使い方</a>
           </nav>
@@ -46,41 +46,47 @@
             <li class="loop-row"><span>根拠不足・検索を許可・上限未満</span><strong>検索して条文確認へ戻る</strong></li>
             <li><span>根拠不足・検索の許可なしまたは上限到達</span><strong>保留して総務を案内</strong></li>
           </ul>
-          <figcaption>条文確認と検索の間を繰り返す部分がループです。実習では、検索上限とツールの許可をアプリが管理します。</figcaption>
+          <figcaption>実習の手順1〜4でブラウザが再現する処理です。条文確認と検索を繰り返す部分がループです。検索の許可と上限はアプリが管理します。</figcaption>
         </figure>
       </section>
     </div>
 
     <section class="chapter glossary" aria-labelledby="concepts">
-      <h2 id="concepts">5つの用語</h2>
+      <h2 id="concepts">5つの設計概念</h2>
+      <p>プロンプトはモデルに渡す指示や入力です。<strong>プロンプトエンジニアリング</strong>は、期待する答えが返るように指示を書き、結果を比較して改善することです。ここでは、何をどう設計するかを、対応する実習とあわせて見ていきます。</p>
       <dl class="concepts">
         <div>
-          <dt>プロンプト <span lang="en">Prompt</span></dt>
-          <dd>モデルに渡す指示や入力です。このガイドでは、設計時に「どう答えてほしいか」という指示と、判断に使う資料を分けて考えます。</dd>
-          <dd class="example">例「該当する規程に沿って回答し、出典を添える。根拠が不足したら回答を保留する」</dd>
+          <dt id="prompt-engineering">プロンプトエンジニアリング <span lang="en">Prompt engineering</span></dt>
+          <dd>モデルへの指示を設計し、同じ問いに対する出力を比べて改善します。回答の条件、出典の書き方、根拠が足りないときの対応を指示にできます。</dd>
+          <dd class="example">例「根拠がある場合は、出典の規程名と条番号を添える」</dd>
+          <dd class="concept-practice"><a href="lab.html#step-chat">実習の手順5</a>で、質問と規程を固定し、出典を求める指示の有無で回答を比較します。</dd>
         </div>
         <div>
-          <dt>コンテキスト <span lang="en">Context</span></dt>
-          <dd>モデルがその呼び出しで参照できる情報です。指示、質問、会話履歴、取得した文書、ツールの結果などが含まれます。</dd>
-          <dd class="example">例「特別休暇規程 第3条」の本文を、検索結果として渡す。</dd>
+          <dt id="context-engineering">コンテキストエンジニアリング <span lang="en">Context engineering</span></dt>
+          <dd>モデルの判断に必要な情報を選び、適切なタイミングで渡します。モデルが参照するコンテキストには、指示や質問に加え、文書、会話履歴、ツールの結果などが含まれます。</dd>
+          <dd class="example">例　同じ質問に対して「特別休暇規程 第3条」の本文を追加する。</dd>
+          <dd class="concept-practice"><a href="lab.html#step-hold">実習の手順1</a>と<a href="lab.html#step-document">手順2</a>で資料の有無を変え、<a href="lab.html#step-chat">手順5</a>で実際のAIチャットでも比べます。</dd>
         </div>
         <div>
-          <dt>ハーネス <span lang="en">Harness</span></dt>
-          <dd>このガイドでは、モデルを動かし、ツール・権限・状態・検証・ログを管理する周辺の実行環境を指します。</dd>
-          <dd class="example">例　閲覧できる規程の検索だけを許可し、検索回数と結果を記録する。</dd>
+          <dt id="harness-engineering">ハーネスエンジニアリング <span lang="en">Harness engineering</span></dt>
+          <dd>モデルを動かす周辺の実行環境を整えます。このガイドでは、ツールや権限、実行上限、検証、ログをアプリが管理する設計を扱います。</dd>
+          <dd class="example">例　規程検索ツールを許可し、処理を止める回数の上限を決める。</dd>
+          <dd class="concept-practice"><a href="lab.html#step-hold">実習の手順1</a>と<a href="lab.html#step-search-once">手順3</a>を比べます。どちらも回答は保留しますが、実行経過を見ると、検索なしと、総則を取得して検索上限で停止した場合の違いが分かります。</dd>
         </div>
         <div>
-          <dt>ループ <span lang="en">Loop</span></dt>
-          <dd>途中結果を使って処理を繰り返す流れです。終了条件と繰り返しの上限を決めます。</dd>
+          <dt id="loop-design">ループ設計 <span lang="en">Loop design</span></dt>
+          <dd>途中結果に応じてどの処理を繰り返し、どんな条件で終了するかを決めます。</dd>
           <dd class="example">例　根拠が不足したら再検索し、根拠が見つかるか、検索上限に達したら止める。</dd>
+          <dd class="concept-practice"><a href="lab.html#step-search-once">実習の手順3</a>と<a href="lab.html#step-search-twice">手順4</a>で検索上限だけを変え、いつ終了したかを実行経過から読み取ります。</dd>
         </div>
         <div>
-          <dt>グラフ <span lang="en">Graph</span></dt>
-          <dd>処理をノード、処理間の移動を矢印で表す方法です。矢印に条件を付けると、分岐や再検索を図にできます。</dd>
-          <dd class="example">例　今の根拠と残り検索回数を引き継ぎ、検索・回答・保留のいずれかへ進む。</dd>
+          <dt id="graph-design">グラフ設計 <span lang="en">Graph design</span></dt>
+          <dd>処理をノード、遷移を矢印で表し、どの状態と条件で次の処理に進むかを決めます。</dd>
+          <dd class="example">例　根拠があれば回答し、根拠が不足した場合は、検索の許可と残り回数に応じて再検索か保留に進む。</dd>
+          <dd class="concept-practice"><a href="#flow">規程検索の図</a>を開き、<a href="lab.html#step-hold">実習の手順1</a>の保留、<a href="lab.html#step-document">手順2</a>の回答、<a href="lab.html#step-search-twice">手順4</a>の再検索を図の分岐と照らし合わせます。</dd>
         </div>
       </dl>
-      <p class="sources">指示とコンテキストの参考資料。 <a href="https://developers.openai.com/api/docs/guides/prompt-engineering">OpenAI のプロンプトガイド</a>、<a href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview">Anthropic のプロンプト設計</a>、<a href="https://aistudio.google.com/docs/prompting-strategies">Google のプロンプト設計</a>。</p>
+      <p class="sources">指示とコンテキストの参考資料。 <a href="https://developers.openai.com/api/docs/guides/prompt-engineering">OpenAI のプロンプトガイド</a>、<a href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview">Anthropic のプロンプト設計</a>、<a href="https://www.anthropic.com/research/effective-context-engineering-for-ai-agents">Anthropic のコンテキストエンジニアリング</a>、<a href="https://aistudio.google.com/docs/prompting-strategies">Google のプロンプト設計</a>。</p>
       <p class="sources">実行環境と制御フローの参考資料。 <a href="https://openai.com/index/harness-engineering/">OpenAI のハーネス設計事例</a>、<a href="https://openai.com/index/unrolling-the-codex-agent-loop/">Codex のエージェントループ</a>、<a href="https://www.anthropic.com/research/building-effective-agents">Anthropic のワークフローとエージェント</a>、<a href="https://docs.cloud.google.com/architecture/choose-design-pattern-agentic-ai-system">Google Cloud の設計パターン</a>。</p>
     </section>
 

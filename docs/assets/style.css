@@ -357,8 +357,8 @@ figcaption {
 .concepts > div:first-child { border-top: var(--rule-hair) solid var(--color-rule); }
 
 .concepts dt {
-  grid-row: span 2;
-  font: var(--display-weight) var(--text-title)/1.35 var(--font-display);
+  grid-row: span 3;
+  font: var(--display-weight) clamp(1.1rem, 1.8vw, 1.5rem)/1.4 var(--font-display);
 }
 
 .concepts dt span {
@@ -369,6 +369,8 @@ figcaption {
 }
 
 .concepts dd { margin: 0; max-width: 46rem; }
+.glossary > p + .concepts { margin-top: var(--space-lg); }
+.concept-practice { font-size: var(--text-sm); }
 .sources { margin-top: var(--space-sm); }
 
 .lab-summary p + p { margin-top: var(--space-lg); }
@@ -433,7 +435,7 @@ figcaption {
 
 .lab-step { margin-block: var(--space-xs) var(--space-xl); }
 .lab-step h2 { font-size: var(--text-section); }
-.lab-step p, .lab-chat-instructions { margin-top: var(--space-md); }
+.lab-step p, .lab-expected, .lab-chat-instructions { margin-top: var(--space-md); }
 
 .lab-expected {
   padding: var(--space-sm) var(--space-md);
@@ -442,6 +444,8 @@ figcaption {
 }
 
 .lab-expected strong { display: block; }
+.lab-expected ul { margin-block: var(--space-xs) 0; padding-inline-start: var(--space-lg); }
+.lab-concepts { font-size: var(--text-sm); }
 .lab-chat-instructions { padding-inline-start: var(--space-lg); }
 
 .lab-pager {
