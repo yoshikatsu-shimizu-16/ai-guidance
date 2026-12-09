@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="規程検索の一時停止に対応する顧客要望を受け入れ条件に落とし、AI実装と人のレビューを通しで体験します。">
+  <title>AI駆動開発実習 | ai-guidance</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@500;600;700&amp;family=Newsreader:opsz,wght@6..72,400;6..72,500&amp;display=swap">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <a class="skip" href="#main">本文へ</a>
+  <header class="site-header">
+    <nav class="wrap" aria-label="主なページ">
+      <a class="brand" href="./">ai-guidance</a>
+      <a href="./">全体マップ</a>
+      <a href="foundations.html">基礎概念</a>
+      <a href="./#sequence">実習一覧</a>
+    </nav>
+  </header>
+
+  <main id="main" class="wrap lab-page">
+    <div class="lab-intro">
+      <h1>AI駆動開発実習</h1>
+      <p class="lead">規程検索が一時停止したら、社員にどう案内するか。顧客の要望を検証できる条件に変え、AIに実装を任せ、自分で変更をレビューします。</p>
+      <p><a href="harness.html">前のハーネス実習</a>で使ったプロジェクト指示、編集範囲、テストを利用します。今回のキットは単独で使えます。自分で作るものは<strong>変更依頼票とレビュー票</strong>です。</p>
+      <p><a class="button" href="downloads/ai-development-workshop.zip" download>実習キットをダウンロード</a></p>
+    </div>
+
+    <div class="lab-layout">
+      <nav class="lab-toc" aria-labelledby="development-toc-title">
+        <h2 id="development-toc-title">実習の目次</h2>
+        <ol>
+          <li><a href="#requirements">要望を受け入れ条件にする</a></li>
+          <li><a href="#baseline">今の動作を確認する</a></li>
+          <li><a href="#implementation">AIに実装と検証を任せる</a></li>
+          <li><a href="#review">差分とテストで判断する</a></li>
+        </ol>
+        <p class="sources"><a href="#official-sources">参考にした公式資料</a></p>
+      </nav>
+
+      <div class="lab-pane harness-steps">
+        <section id="requirements" class="lab-step" aria-labelledby="requirements-title">
+          <h2 id="requirements-title">手順1　要望を受け入れ条件にする</h2>
+          <p class="lab-question"><strong>顧客からの要望</strong> 「規程の検索サービスが止まったとき、社員が次に何をすればいいか分かる案内を出してほしい」</p>
+          <p>ZIPを展開し、<code>ai-development-workshop/app/change-request.md</code> を開きます。下の表をもとに、社員に見せる案内と、変更後も維持する動作を記入して保存します。</p>
+          <table class="workshop-table">
+            <caption class="visually-hidden">受け入れ条件の具体例</caption>
+            <thead><tr><th scope="col">状況</th><th scope="col">確認できる動作</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">検索が一時停止</th><td><code>status: "unavailable"</code>、<code>source: null</code> を返し、案内文に「時間をおいて再試行」を含める。</td></tr>
+              <tr><th scope="row">規程あり・なし</th><td>従来どおり、根拠があれば回答と出典を返し、見つからなければ保留して総務を案内する。</td></tr>
+              <tr><th scope="row">検索を許可しない</th><td>検索を呼ばずに保留する。</td></tr>
+              <tr><th scope="row">一時停止以外のエラー</th><td>元のエラーを呼び出し元に伝える。</td></tr>
+            </tbody>
+          </table>
+          <p>要望の「案内を出す」を、状態・表示・出典という確かめられる条件に変えました。キットのテストは表の条件を確認します。案内文は指定の文言を含めたうえで、自分の言葉で考えられます。実際の案件では、案内文は業務担当者と合意し、引き継ぐエラーは開発チームで決めます。</p>
+        </section>
+
+        <section id="baseline" class="lab-step" aria-labelledby="baseline-title">
+          <h2 id="baseline-title">手順2　今の動作を確認する</h2>
+          <p>Node.js 22 以上を使います。キットは検索を模擬するため、パッケージの追加や規程検索APIへの接続は不要です。展開すると、作業用と確認用のフォルダがあります。</p>
+          <pre><code>ai-development-workshop/
+├── app/       AIと受講者が作業する
+└── baseline/ 受講者が比較・検証に使う</code></pre>
+          <p>ターミナルで <code>ai-development-workshop/app</code> を開き、次を実行します。</p>
+          <pre><code>node --version
+node demo.mjs outage
+node search.test.mjs</code></pre>
+          <p class="lab-expected"><strong>変更前の確認</strong> デモでは一時停止が処理エラーになります。テストは <code>pass 4</code>・<code>fail 1</code> で、「検索サービスが一時停止した場合は再試行を案内する」の1件が失敗します。</p>
+          <p>ここでの失敗は、顧客要望に対応できていないことを示します。後で比較できるよう、失敗したテスト名を控えておきます。</p>
+        </section>
+
+        <section id="implementation" class="lab-step" aria-labelledby="implementation-title">
+          <h2 id="implementation-title">手順3　AIに実装と検証を任せる</h2>
+          <p>前の実習で使ったように、開発ツールで <code>app</code> フォルダだけを開き、新しいセッションに保存した依頼票を参照するよう、下の依頼を渡します。<code>AGENTS.md</code> に変更範囲・検証手順があり、<code>CLAUDE.md</code> と <code>GEMINI.md</code> からも同じ指示を読み込めます。編集とコマンドの許可はツールの設定・承認で管理します。 <a href="harness.html#inside-harness">ハーネスのファイル構成</a></p>
+          <pre><code>change-request.md を読んで、受け入れ条件を満たすよう search.mjs を修正してください。
+変更前後にテストを実行し、一時停止時にユーザーへ返る内容も確認してください。
+変更理由、実行したコマンド、結果を報告してください。</code></pre>
+          <p class="lab-expected"><strong>AIの報告で見るところ</strong> 変更前の失敗、修正後の5件の結果、デモで表示された案内文がそろっているか。報告に不足があれば、どの条件が未確認かを指定して追加確認を依頼します。</p>
+          <p class="sources">AIに渡す作業環境と、検証できる完了条件の設計。 <a href="https://developers.openai.com/cookbook/examples/codex/iterating-development-workflows-with-codex">OpenAI の Codex 開発ワークフロー実践例</a>、<a href="https://code.claude.com/docs/en/best-practices">Claude Code のベストプラクティス</a>。</p>
+        </section>
+
+        <section id="review" class="lab-step" aria-labelledby="review-title">
+          <h2 id="review-title">手順4　差分とテストで判断する</h2>
+          <p>まずAIツールの変更ファイル一覧を見て、AIの変更が <code>search.mjs</code> に収まり、テストや検索の模擬データに手を加えていないことを確認します。次に、自分のターミナルで <code>app</code> に入り、下を実行します。独立テストは <code>baseline</code> のテストケースで、<code>app</code> の実装と模擬検索を確認します。</p>
+          <pre><code>node ../baseline/verify.mjs
+node demo.mjs outage
+git diff --no-index ../baseline/search.mjs search.mjs</code></pre>
+          <p><code>git diff --no-index</code> はGitリポジトリ外でも使えます。差分があるときの終了コード1は、変更が見つかったことを示します。Gitが使えない場合は、2つの <code>search.mjs</code> をエディタで比較します。 <a href="https://git-scm.com/docs/git-diff">Git公式の差分比較</a></p>
+          <ul class="workshop-tools">
+            <li>独立テストが <strong>5件合格</strong>し、デモが <code>unavailable</code> と再試行の案内を返す。</li>
+            <li>AIの変更が <code>search.mjs</code> に収まり、検索サービスの一時停止にだけ処理が追加されている。ほかの例外は従来どおり呼び出し元に伝わる。</li>
+            <li>AIの報告と、自分が再実行した結果を <code>app/review.md</code> に分けて記録する。承認か修正依頼かを、根拠を添えて決める。</li>
+          </ul>
+          <p class="lab-expected"><strong>レビューで見つけたい例</strong> あらゆる例外をまとめて再試行扱いにすると、一時停止のデモは成功しますが、一時停止以外のエラーを保持するテストで止まります。修正依頼には、失敗した条件と観測した結果を添えます。</p>
+          <details class="workshop-hint">
+            <summary>行き詰まったときの実装ヒント</summary>
+            <p>検索呼び出しを <code>try/catch</code> で囲み、<code>search-service.mjs</code> の <code>SearchUnavailableError</code> の場合だけ、依頼票で決めた状態と案内を返します。ほかの例外はそのまま投げ直します。</p>
+          </details>
+          <figure class="workshop-flow">
+            <ol class="workshop-flow-steps">
+              <li><strong>人が受け入れ条件を書く</strong><span>利用者への案内と、維持する動作を決める。</span></li>
+              <li><strong>AIが実装して検証する</strong><span>ハーネスの指示を読み、差分・コマンド・結果を残す。</span></li>
+              <li><strong>人が独立して再確認する</strong><span>模擬データ、テスト、実装差分を確認する。</span></li>
+              <li><strong>承認か修正依頼を判断する</strong><span>受け入れ条件と照らして、理由をレビュー票に残す。</span></li>
+            </ol>
+            <figcaption>受け入れ条件を、AIへの実装依頼から人のレビューまで一貫して使います。</figcaption>
+          </figure>
+          <p class="sources">差分を見て修正依頼・承認を判断するレビューの参考。 <a href="https://docs.github.com/en/pull-requests/reference/pull-request-reviews">GitHub のプルリクエストレビュー</a>。</p>
+        </section>
+
+        <section id="official-sources" class="lab-step workshop-sources" aria-labelledby="official-title">
+          <h2 id="official-title">参考にした公式資料</h2>
+          <ul>
+            <li>AIと開発を進める手順と、検証を組み込む例。 <a href="https://developers.openai.com/cookbook/examples/codex/iterating-development-workflows-with-codex">OpenAI の Codex 実践例</a>、<a href="https://code.claude.com/docs/en/best-practices">Claude Code のベストプラクティス</a></li>
+            <li>実習キットで使うテストランナー。 <a href="https://nodejs.org/api/test.html">Node.js のテストランナー</a></li>
+            <li>実装差分の確認と、承認・修正依頼。 <a href="https://git-scm.com/docs/git-diff">Git の git diff リファレンス</a>、<a href="https://docs.github.com/en/pull-requests/reference/pull-request-reviews">GitHub のプルリクエストレビュー</a></li>
+          </ul>
+          <p class="sources">確認日 <time datetime="2026-12-10">2026年12月10日</time>。顧客要望、規程、コード、受け入れ条件はこのガイドの架空事例です。</p>
+        </section>
+      </div>
+    </div>
+  </main>
+  <footer class="wrap"><a href="harness.html">ハーネスエンジニアリング実習へ戻る</a></footer>
+</body>
+</html>
