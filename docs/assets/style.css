@@ -371,9 +371,89 @@ figcaption {
 .concepts dd { margin: 0; max-width: 46rem; }
 .sources { margin-top: var(--space-sm); }
 
-.lab > p, .lab > ol { max-width: 48rem; }
-.lab > ol { padding-inline-start: 1.65rem; margin-block: var(--space-lg); }
-.lab > ol li + li { margin-top: var(--space-sm); }
+.lab-summary p + p { margin-top: var(--space-lg); }
+
+.lab-page { padding-top: var(--space-2xl); }
+
+.lab-intro {
+  max-width: 49rem;
+  margin-bottom: var(--space-2xl);
+}
+
+.lab-intro h1 { font-size: var(--text-section); }
+.lab-intro p { margin-top: var(--space-md); }
+
+.lab-question {
+  padding: var(--space-sm) var(--space-md);
+  background: var(--color-sheet);
+  border-inline-start: var(--rule-bar) solid var(--color-accent);
+}
+
+.lab-layout {
+  display: grid;
+  grid-template-columns: minmax(12rem, 1fr) minmax(0, 3fr);
+  align-items: start;
+  gap: var(--space-xl);
+}
+
+.lab-toc {
+  position: sticky;
+  top: var(--space-lg);
+  padding-top: var(--space-md);
+  border-top: var(--rule-bar) solid var(--color-ink);
+}
+
+.lab-toc h2, .lab-workbench-title { font-size: var(--text-title); }
+
+.lab-toc ol {
+  padding-inline-start: var(--space-lg);
+  margin-block: var(--space-sm) 0;
+}
+
+.lab-toc li { border-bottom: var(--rule-hair) solid var(--color-rule); }
+
+.lab-toc a {
+  display: block;
+  padding: var(--space-xs);
+}
+
+.lab-toc a[aria-current="step"] {
+  font-weight: 700;
+  color: var(--color-accent-2);
+  background: var(--color-sheet);
+  border-inline-start: var(--rule-bar) solid var(--color-accent);
+}
+
+.lab-pane { min-width: 0; }
+
+.lab-progress {
+  color: var(--color-accent-2);
+  font: 700 var(--text-sm)/1.5 var(--font-display);
+}
+
+.lab-step { margin-block: var(--space-xs) var(--space-xl); }
+.lab-step h2 { font-size: var(--text-section); }
+.lab-step p, .lab-chat-instructions { margin-top: var(--space-md); }
+
+.lab-expected {
+  padding: var(--space-sm) var(--space-md);
+  border-inline-start: var(--rule-bar) solid var(--color-rule-2);
+  background: var(--color-sheet);
+}
+
+.lab-expected strong { display: block; }
+.lab-chat-instructions { padding-inline-start: var(--space-lg); }
+
+.lab-pager {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  padding-block: var(--space-md);
+  border-top: var(--rule-hair) solid var(--color-rule-2);
+}
+
+#lab-next { margin-inline-start: auto; }
 
 .lab-workbench {
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr);
@@ -385,20 +465,21 @@ figcaption {
 
 .lab-workbench form, .result { min-width: 0; padding: var(--space-lg); }
 
-fieldset {
-  display: grid;
-  justify-items: start;
-  gap: var(--space-md);
-  width: 100%;
-  min-width: 0;
-  margin: 0;
-  padding: var(--space-sm) 0 0;
-  border: 0;
+#lab-conditions { margin-block: var(--space-sm); }
+
+#lab-options {
+  margin-block: var(--space-md);
+  padding-block: var(--space-xs);
+  border-block: var(--rule-hair) solid var(--color-rule);
 }
 
-legend {
-  padding: var(--space-2xs) var(--space-xs) var(--space-2xs) 0;
-  font: var(--display-weight) var(--text-title)/1.35 var(--font-display);
+#lab-options summary { cursor: pointer; }
+
+fieldset {
+  min-width: 0;
+  margin: 0;
+  padding: var(--space-sm) 0;
+  border: 0;
 }
 
 .fields {
@@ -440,14 +521,6 @@ select:disabled {
 }
 
 .trace li + li { margin-top: var(--space-xs); }
-
-.model-exercise {
-  margin-top: var(--space-2xl);
-  padding-top: var(--space-lg);
-  border-top: var(--rule-hair) solid var(--color-rule-2);
-}
-
-.model-exercise h3 { margin-bottom: var(--space-md); }
 
 pre {
   max-width: 56rem;
@@ -510,6 +583,11 @@ footer {
   .paths { gap: var(--gap-columns); }
 }
 
+@media (max-width: 52rem) {
+  .lab-layout { grid-template-columns: minmax(0, 1fr); gap: var(--space-lg); }
+  .lab-toc { position: static; }
+}
+
 @media (max-width: 40rem) {
   .site-header nav { min-height: 60px; gap: var(--space-xs) var(--space-md); }
   .site-header .brand { font-size: var(--text-lg); }
@@ -530,4 +608,10 @@ footer {
   .concepts dt { grid-row: auto; }
   .concepts dt span { display: inline; margin-inline-start: var(--space-xs); }
   .result { border-inline-start: 0; border-top: var(--rule-hair) solid var(--color-rule); }
+}
+
+@media (max-width: 31rem) {
+  .site-header .brand { flex-basis: 100%; }
+  .lab-page { padding-top: var(--space-xl); }
+  .lab-intro { margin-bottom: var(--space-xl); }
 }

@@ -4,7 +4,8 @@
 
 - [GitHub Pages](https://yoshikatsu-shimizu-16.github.io/ai-guidance/)
 - [全体マップ](docs/index.html)
-- [5つの基礎概念とミニハンズオン](docs/foundations.html)
+- [5つの基礎概念](docs/foundations.html)
+- [ミニハンズオン](docs/lab.html)
 
 GitHub Pages は `main` ブランチの `/docs` から公開します。ローカルではリポジトリのルートで `python3 -m http.server 8000 --directory docs` を実行し、ブラウザで `http://localhost:8000` を開きます。
 

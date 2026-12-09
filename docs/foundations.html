@@ -7,7 +7,6 @@
   <title>5つの基礎概念とミニハンズオン | ai-guidance</title>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@500;600;700&amp;family=Newsreader:opsz,wght@6..72,400;6..72,500&amp;display=swap">
   <link rel="stylesheet" href="assets/style.css">
-  <script src="assets/lab.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">本文へ</a>
@@ -15,7 +14,8 @@
     <nav class="wrap" aria-label="主なページ">
       <a class="brand" href="./">ai-guidance</a>
       <a href="./">全体マップ</a>
-      <a href="foundations.html" aria-current="page">基礎と実習</a>
+      <a href="foundations.html" aria-current="page">基礎概念</a>
+      <a href="lab.html">ミニハンズオン</a>
     </nav>
   </header>
   <main id="main" class="wrap foundations">
@@ -24,7 +24,7 @@
         <h1>AIが仕事を進める<br>5つの基礎概念</h1>
         <p class="lead">架空の社内規程を使い、モデルへの指示から、回答を出すか保留するかを決める処理までをたどります。</p>
         <div class="section-links">
-          <a class="button" href="#lab">ミニハンズオン</a>
+          <a class="button" href="lab.html">ミニハンズオン</a>
           <nav aria-label="このページの目次">
             <a href="#concepts">5つの用語</a>
             <a href="#flow">処理の図</a>
@@ -37,7 +37,7 @@
         <figure class="graph">
           <h2 id="flow">規程検索のグラフ</h2>
           <div class="graph-main">
-            <div class="graph-node">質問と最初に渡す規程</div>
+            <div class="graph-node">質問と最初に渡す規程（あれば）</div>
             <span class="connector" aria-hidden="true"></span>
             <div class="graph-node decision">アプリが根拠となる条文を確認</div>
           </div>
@@ -84,62 +84,10 @@
       <p class="sources">実行環境と制御フローの参考資料。 <a href="https://openai.com/index/harness-engineering/">OpenAI のハーネス設計事例</a>、<a href="https://openai.com/index/unrolling-the-codex-agent-loop/">Codex のエージェントループ</a>、<a href="https://www.anthropic.com/research/building-effective-agents">Anthropic のワークフローとエージェント</a>、<a href="https://docs.cloud.google.com/architecture/choose-design-pattern-agentic-ai-system">Google Cloud の設計パターン</a>。</p>
     </section>
 
-    <section class="chapter lab" aria-labelledby="lab">
+    <section class="chapter lab-summary" aria-labelledby="lab">
       <h2 id="lab">ミニハンズオン</h2>
-      <p>質問は<strong>「試用期間中に特別休暇を取れますか？」</strong>です。実習は架空の規程と固定ルールで動く模擬実行です。結果はブラウザ内で計算します。モデルへの指示を試す手順も下に用意しました。</p>
-      <ol>
-        <li><strong>「最初に渡す規程」は「文書なし」、「規程検索ツール」は「許可しない」。</strong> 「模擬実行する」を押して、根拠不足で保留することを確認します。</li>
-        <li><strong>「最初に渡す規程」を「特別休暇規程 第3条」に変更。</strong> 検索を許可しないまま実行します。「所属長の承認があれば取得できる」と答え、出典に第3条が出ることを確認します。</li>
-        <li><strong>「文書なし」に戻し、検索を「許可する」に変更。</strong> 「検索の上限」が1回なら総則だけを取得して保留し、2回なら総則に続いて第3条を取得して回答します。それぞれの上限で実行し、経過を比べます。</li>
-      </ol>
-      <div class="lab-workbench">
-        <form id="lab-form">
-          <fieldset>
-            <legend>実行条件</legend>
-            <div class="fields">
-              <label for="initial-doc">最初に渡す規程</label>
-              <select id="initial-doc" name="initial-doc">
-                <option value="none">文書なし</option>
-                <option value="general">就業規則 総則</option>
-                <option value="leave">特別休暇規程 第3条</option>
-              </select>
-              <label for="allow-search">規程検索ツール</label>
-              <select id="allow-search" name="allow-search">
-                <option value="no">許可しない</option>
-                <option value="yes">許可する</option>
-              </select>
-              <label for="max-searches">検索の上限</label>
-              <select id="max-searches" name="max-searches" disabled>
-                <option value="1">1回</option>
-                <option value="2">2回</option>
-              </select>
-            </div>
-            <button class="button" type="submit">模擬実行する</button>
-          </fieldset>
-        </form>
-        <div class="result" aria-live="polite" aria-atomic="true">
-          <h3 id="result-title">実行結果</h3>
-          <p id="result-answer">条件を選んで実行すると、回答または保留の理由が表示されます。</p>
-          <ol id="result-trace" class="trace" hidden></ol>
-        </div>
-      </div>
-      <noscript><p>模擬実行には JavaScript が必要です。手順に沿って、条件を変えた場合の結果を読むこともできます。</p></noscript>
-
-      <div class="model-exercise">
-        <h3>実際にモデルへ指示を渡す</h3>
-        <p>条件ごとに新しいAIチャットを開き、同じモデルに下の文章を貼り付けます。1回目は「［ここに規程を入れる。最初は空欄］」の行を削除し、2回目はその行を下にある第3条の全文に差し替えます。資料なしで回答を保留したか、資料ありで取得条件と出典を正しく示したかを比べます。</p>
-        <pre><code>以下の「規程」だけを根拠に、質問に日本語で答えてください。
-根拠がある場合は、出典の規程名と条番号を添えてください。
-根拠が足りない場合は「この資料からは判断できません」と伝え、
-総務窓口を案内してください。
-
-規程
-［ここに規程を入れる。最初は空欄］
-
-質問
-試用期間中に特別休暇を取れますか？</code></pre>
-        <p><strong>差し替える規程（架空）</strong>　特別休暇規程 第3条。試用期間中の社員も、所属長の承認を得て特別休暇を取得できる。</p>
-      </div>
+      <p>架空の社内規程を使い、資料を渡す条件や検索回数を変えて、いつ回答できるかを確かめます。上の図にある保留・回答・再検索を、実習ページで一つずつ試せます。</p>
+      <p><a href="lab.html">ミニハンズオンを始める</a></p>
     </section>
 
     <section class="chapter development" aria-labelledby="development">

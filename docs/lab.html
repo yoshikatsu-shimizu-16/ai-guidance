@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="社内規程の模擬検索を使い、回答・保留・再検索を一手順ずつ試す。">
+  <title>社内規程に答えるミニハンズオン | ai-guidance</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@500;600;700&amp;family=Newsreader:opsz,wght@6..72,400;6..72,500&amp;display=swap">
+  <link rel="stylesheet" href="assets/style.css">
+  <script src="assets/lab.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">本文へ</a>
+  <header class="site-header">
+    <nav class="wrap" aria-label="主なページ">
+      <a class="brand" href="./">ai-guidance</a>
+      <a href="./">全体マップ</a>
+      <a href="foundations.html">基礎概念</a>
+      <a href="lab.html" aria-current="page">ミニハンズオン</a>
+    </nav>
+  </header>
+  <main id="main" class="wrap lab-page">
+    <div class="lab-intro">
+      <h1>社内規程のミニハンズオン</h1>
+      <p class="lead">規程の有無と検索回数を変えて、どの条件なら回答できるかを確かめます。</p>
+      <p class="lab-question"><strong>質問</strong> 「試用期間中に特別休暇を取れますか？」</p>
+      <p>手順1〜4は架空の規程を使った模擬実行です。手順を選ぶと条件が自動で入ります。「模擬実行する」を押し、結果を確認して次へ進みます。</p>
+    </div>
+
+    <div class="lab-layout">
+      <nav class="lab-toc" aria-labelledby="lab-toc-title">
+        <h2 id="lab-toc-title">実習の目次</h2>
+        <ol>
+          <li><a href="#step-hold">規程なしで保留する</a></li>
+          <li><a href="#step-document">該当条文を渡して答える</a></li>
+          <li><a href="#step-search-once">検索1回で止める</a></li>
+          <li><a href="#step-search-twice">検索2回で根拠を見つける</a></li>
+          <li><a href="#step-chat">AIチャットで比べる</a></li>
+        </ol>
+      </nav>
+
+      <div class="lab-pane">
+        <p id="lab-progress" class="lab-progress" hidden></p>
+
+        <section id="step-hold" class="lab-step" data-document="none" data-searches="0" aria-labelledby="step-hold-title">
+          <h2 id="step-hold-title" tabindex="-1">規程なしで保留する</h2>
+          <p>最初に渡す規程はありません。検索も許可しません。この条件で、回答を出せるだけの根拠があるか確認します。</p>
+          <p class="lab-expected"><strong>確認する結果</strong> 「回答を保留」となり、総務窓口へ案内します。</p>
+        </section>
+
+        <section id="step-document" class="lab-step" data-document="leave" data-searches="0" aria-labelledby="step-document-title">
+          <h2 id="step-document-title" tabindex="-1">該当条文を渡して答える</h2>
+          <p>最初に「特別休暇規程 第3条」を渡します。検索は許可しません。手順1との違いは、参照できる資料があることです。</p>
+          <p class="lab-expected"><strong>確認する結果</strong> 検索せず、所属長の承認があれば取得できると回答します。出典は第3条です。</p>
+        </section>
+
+        <section id="step-search-once" class="lab-step" data-document="none" data-searches="1" aria-labelledby="step-search-once-title">
+          <h2 id="step-search-once-title" tabindex="-1">検索1回で止める</h2>
+          <p>最初に渡す規程はありません。検索を1回だけ許可します。検索経過を見て、どの資料が見つかったか確かめます。</p>
+          <p class="lab-expected"><strong>確認する結果</strong> 総則は取得できますが、特別休暇の取得条件は書かれていません。検索上限に達し、回答を保留します。</p>
+        </section>
+
+        <section id="step-search-twice" class="lab-step" data-document="none" data-searches="2" aria-labelledby="step-search-twice-title">
+          <h2 id="step-search-twice-title" tabindex="-1">検索2回で根拠を見つける</h2>
+          <p>最初に渡す規程はありません。検索を2回まで許可します。手順3から変えるのは検索上限だけです。再検索が起きたか、回答がどう変わったかを見ます。</p>
+          <p class="lab-expected"><strong>確認する結果</strong> 総則に続いて第3条が見つかります。所属長の承認があれば取得できると回答し、出典を表示します。</p>
+        </section>
+
+        <section id="step-chat" class="lab-step" aria-labelledby="step-chat-title">
+          <h2 id="step-chat-title" tabindex="-1">AIチャットで比べる</h2>
+          <p>手順1と2の違いを、普段使っているAIチャットでも確かめます。資料の有無だけを変えるため、同じモデルで毎回新しいチャットを開きます。</p>
+          <ol class="lab-chat-instructions">
+            <li>下の文章をコピーし、「［ここに規程を入れる。最初は空欄］」の行を削除して送ります。</li>
+            <li>新しいチャットを開き、下の文章をもう一度コピーします。規程欄の行を架空の第3条の全文に置き換えて送ります。</li>
+          </ol>
+          <p class="lab-expected"><strong>確認する結果</strong> 資料なしでは保留して総務窓口を案内したかを確認します。資料ありでは所属長の承認が必要だと回答し、「特別休暇規程 第3条」を出典に示したかを確認します。</p>
+        <pre><code>以下の「規程」だけを根拠に、質問に日本語で答えてください。
+根拠がある場合は、出典の規程名と条番号を添えてください。
+根拠が足りない場合は「この資料からは判断できません」と伝え、
+総務窓口を案内してください。
+
+規程
+［ここに規程を入れる。最初は空欄］
+
+質問
+試用期間中に特別休暇を取れますか？</code></pre>
+        <p><strong>差し替える規程（架空）</strong>　特別休暇規程 第3条。試用期間中の社員も、所属長の承認を得て特別休暇を取得できる。</p>
+        </section>
+
+        <noscript><p>模擬実行には JavaScript が必要です。手順と期待される結果はこのページで読めます。</p></noscript>
+        <div class="lab-workbench" id="lab-workbench" hidden>
+          <form id="lab-form" aria-labelledby="lab-workbench-title">
+            <h2 class="lab-workbench-title" id="lab-workbench-title">模擬実行</h2>
+            <p id="lab-conditions"></p>
+            <details id="lab-options">
+              <summary>条件を変更する（任意）</summary>
+              <fieldset aria-label="実行条件">
+                <div class="fields">
+                  <label for="initial-doc">最初に渡す規程</label>
+                  <select id="initial-doc" name="initial-doc">
+                    <option value="none">文書なし</option>
+                    <option value="general">就業規則 総則</option>
+                    <option value="leave">特別休暇規程 第3条</option>
+                  </select>
+                  <label for="allow-search">規程検索ツール</label>
+                  <select id="allow-search" name="allow-search">
+                    <option value="no">許可しない</option>
+                    <option value="yes">許可する</option>
+                  </select>
+                  <label for="max-searches">検索の上限</label>
+                  <select id="max-searches" name="max-searches" disabled>
+                    <option value="1">1回</option>
+                    <option value="2">2回</option>
+                  </select>
+                </div>
+              </fieldset>
+            </details>
+            <button class="button" type="submit">模擬実行する</button>
+          </form>
+          <div class="result" aria-live="polite" aria-atomic="true">
+            <h3 id="result-title">実行結果</h3>
+            <p id="result-answer">実行すると、回答または保留の理由が表示されます。</p>
+            <ol id="result-trace" class="trace" hidden></ol>
+          </div>
+        </div>
+
+        <nav id="lab-pager" class="lab-pager" aria-label="前後の手順" hidden>
+          <a id="lab-previous" href="#step-hold">前の手順</a>
+          <a id="lab-next" href="#step-document">次の手順</a>
+        </nav>
+      </div>
+    </div>
+  </main>
+  <footer class="wrap"><a href="foundations.html#lab">基礎概念に戻る</a></footer>
+</body>
+</html>

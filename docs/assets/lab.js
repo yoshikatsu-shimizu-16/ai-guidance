@@ -11,6 +11,15 @@ const rules = {
   },
 };
 
+const steps = [...document.querySelectorAll(".lab-step")];
+const stepLinks = [...document.querySelectorAll(".lab-toc a")];
+const progress = document.querySelector("#lab-progress");
+const pager = document.querySelector("#lab-pager");
+const previous = document.querySelector("#lab-previous");
+const next = document.querySelector("#lab-next");
+const workbench = document.querySelector("#lab-workbench");
+const options = document.querySelector("#lab-options");
+const conditions = document.querySelector("#lab-conditions");
 const form = document.querySelector("#lab-form");
 const initialDocument = document.querySelector("#initial-doc");
 const allowSearch = document.querySelector("#allow-search");
@@ -19,8 +28,54 @@ const resultTitle = document.querySelector("#result-title");
 const resultAnswer = document.querySelector("#result-answer");
 const resultTrace = document.querySelector("#result-trace");
 
-function updateSearchControl() {
-  maxSearches.disabled = allowSearch.value !== "yes";
+function updateConditions() {
+  const searchAllowed = allowSearch.value === "yes";
+  maxSearches.disabled = !searchAllowed;
+
+  const searchLabel = searchAllowed
+    ? `検索は${maxSearches.selectedOptions[0].textContent}まで`
+    : "検索は許可しない";
+  conditions.textContent = `最初に渡す規程は「${initialDocument.selectedOptions[0].textContent}」、${searchLabel}。`;
+
+  resultTitle.textContent = "実行結果";
+  resultAnswer.textContent = "実行すると、回答または保留の理由が表示されます。";
+  resultTrace.replaceChildren();
+  resultTrace.hidden = true;
+}
+
+function updatePagerLink(link, step) {
+  link.hidden = !step;
+  if (step) link.hash = step.id;
+}
+
+function showStep(step) {
+  const index = steps.indexOf(step);
+  steps.forEach((entry, position) => {
+    const active = entry === step;
+    entry.hidden = !active;
+    if (active) stepLinks[position].setAttribute("aria-current", "step");
+    else stepLinks[position].removeAttribute("aria-current");
+  });
+
+  progress.textContent = `手順 ${index + 1} / ${steps.length}`;
+  progress.hidden = false;
+  updatePagerLink(previous, steps[index - 1]);
+  updatePagerLink(next, steps[index + 1]);
+  pager.hidden = false;
+
+  const searchLimit = Number(step.dataset.searches);
+  workbench.hidden = !step.hasAttribute("data-searches");
+  if (!workbench.hidden) {
+    initialDocument.value = step.dataset.document;
+    allowSearch.value = searchLimit > 0 ? "yes" : "no";
+    maxSearches.value = String(searchLimit || 1);
+    options.open = false;
+    updateConditions();
+  }
+}
+
+function stepFromHash() {
+  return steps.find((step) => window.location.hash === `#${step.id}`);
 }
 
 function simulate(initialKey, searchLimit) {
@@ -77,5 +132,15 @@ form.addEventListener("submit", (event) => {
   resultTrace.hidden = false;
 });
 
-allowSearch.addEventListener("change", updateSearchControl);
-updateSearchControl();
+form.addEventListener("change", updateConditions);
+
+window.addEventListener("hashchange", () => {
+  const step = stepFromHash();
+  if (!step) return;
+
+  showStep(step);
+  step.querySelector("h2").focus({ preventScroll: true });
+  progress.scrollIntoView({ block: "start" });
+});
+
+showStep(stepFromHash() ?? steps[0]);
