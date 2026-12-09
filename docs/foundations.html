@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="プロンプト、コンテキスト、ハーネス、ループ、グラフを社内規程検索のミニハンズオンで学ぶ。">
+  <title>5つの基礎概念とミニハンズオン | ai-guidance</title>
+  <link rel="stylesheet" href="assets/style.css">
+  <script src="assets/lab.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">本文へ</a>
+  <header class="site-header">
+    <nav class="wrap" aria-label="主なページ">
+      <a class="brand" href="./">ai-guidance</a>
+      <a href="./">全体マップ</a>
+      <a href="foundations.html" aria-current="page">基礎と実習</a>
+    </nav>
+  </header>
+  <main id="main" class="wrap">
+    <h1>AIが仕事を進める<br>5つの基礎概念</h1>
+    <p class="lead">架空の社内規程を使い、モデルへの指示から、回答を出すか保留するかを決める処理までをたどります。</p>
+    <nav class="section-links" aria-label="このページの目次">
+      <a href="#concepts">5つの用語</a>
+      <a href="#flow">処理の図</a>
+      <a href="#lab">ミニハンズオン</a>
+      <a href="#development">開発での使い方</a>
+    </nav>
+
+    <section aria-labelledby="concepts">
+      <h2 id="concepts">5つの用語</h2>
+      <dl class="concepts">
+        <div>
+          <dt>プロンプト <span lang="en">Prompt</span></dt>
+          <dd>モデルに渡す指示や入力です。このガイドでは、設計時に「どう答えてほしいか」という指示と、判断に使う資料を分けて考えます。</dd>
+          <dd class="example">例「該当する規程に沿って回答し、出典を添える。根拠が不足したら回答を保留する」</dd>
+        </div>
+        <div>
+          <dt>コンテキスト <span lang="en">Context</span></dt>
+          <dd>モデルがその呼び出しで参照できる情報です。指示、質問、会話履歴、取得した文書、ツールの結果などが含まれます。</dd>
+          <dd class="example">例「特別休暇規程 第3条」の本文を、検索結果として渡す。</dd>
+        </div>
+        <div>
+          <dt>ハーネス <span lang="en">Harness</span></dt>
+          <dd>このガイドでは、モデルを動かし、ツール・権限・状態・検証・ログを管理する周辺の実行環境を指します。</dd>
+          <dd class="example">例　閲覧できる規程の検索だけを許可し、検索回数と結果を記録する。</dd>
+        </div>
+        <div>
+          <dt>ループ <span lang="en">Loop</span></dt>
+          <dd>途中結果を使って処理を繰り返す流れです。終了条件と繰り返しの上限を決めます。</dd>
+          <dd class="example">例　根拠が不足したら再検索し、根拠が見つかるか、検索上限に達したら止める。</dd>
+        </div>
+        <div>
+          <dt>グラフ <span lang="en">Graph</span></dt>
+          <dd>処理をノード、処理間の移動を矢印で表す方法です。矢印に条件を付けると、分岐や再検索を図にできます。</dd>
+          <dd class="example">例　今の根拠と残り検索回数を引き継ぎ、検索・回答・保留のいずれかへ進む。</dd>
+        </div>
+      </dl>
+      <p class="sources">指示とコンテキストの参考資料。 <a href="https://developers.openai.com/api/docs/guides/prompt-engineering">OpenAI のプロンプトガイド</a>、<a href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview">Anthropic のプロンプト設計</a>、<a href="https://aistudio.google.com/docs/prompting-strategies">Google のプロンプト設計</a>。</p>
+      <p class="sources">実行環境と制御フローの参考資料。 <a href="https://openai.com/index/harness-engineering/">OpenAI のハーネス設計事例</a>、<a href="https://openai.com/index/unrolling-the-codex-agent-loop/">Codex のエージェントループ</a>、<a href="https://www.anthropic.com/research/building-effective-agents">Anthropic のワークフローとエージェント</a>、<a href="https://docs.cloud.google.com/architecture/choose-design-pattern-agentic-ai-system">Google Cloud の設計パターン</a>。</p>
+    </section>
+
+    <section aria-labelledby="flow">
+      <h2 id="flow">規程検索のグラフ</h2>
+      <figure class="graph">
+        <div class="graph-main">
+          <div class="graph-node">質問と最初に渡す規程</div>
+          <span class="connector" aria-hidden="true">→</span>
+          <div class="graph-node decision">アプリが根拠となる条文を確認</div>
+        </div>
+        <ul class="branches">
+          <li><span>根拠あり</span><strong>回答と出典を表示</strong></li>
+          <li><span>根拠不足・検索を許可・上限未満</span><strong>検索して条文確認へ戻る</strong></li>
+          <li><span>根拠不足・検索の許可なしまたは上限到達</span><strong>保留して総務を案内</strong></li>
+        </ul>
+        <figcaption>条文確認と検索の間を繰り返す部分がループです。実習では、検索上限とツールの許可をアプリが管理します。</figcaption>
+      </figure>
+    </section>
+
+    <section aria-labelledby="lab">
+      <h2 id="lab">ミニハンズオン</h2>
+      <p>質問は<strong>「試用期間中に特別休暇を取れますか？」</strong>です。実習は架空の規程と固定ルールで動く模擬実行です。結果はブラウザ内で計算します。モデルへの指示を試す手順も下に用意しました。</p>
+      <ol>
+        <li><strong>「最初に渡す規程」は「文書なし」、「規程検索ツール」は「許可しない」。</strong> 「模擬実行する」を押して、根拠不足で保留することを確認します。</li>
+        <li><strong>「最初に渡す規程」を「特別休暇規程 第3条」に変更。</strong> 検索を許可しないまま実行します。「所属長の承認があれば取得できる」と答え、出典に第3条が出ることを確認します。</li>
+        <li><strong>「文書なし」に戻し、検索を「許可する」に変更。</strong> 「検索の上限」が1回なら総則だけを取得して保留し、2回なら総則に続いて第3条を取得して回答します。それぞれの上限で実行し、経過を比べます。</li>
+      </ol>
+      <form id="lab-form">
+        <fieldset>
+          <legend>実行条件</legend>
+          <div class="fields">
+            <label for="initial-doc">最初に渡す規程</label>
+            <select id="initial-doc" name="initial-doc">
+              <option value="none">文書なし</option>
+              <option value="general">就業規則 総則</option>
+              <option value="leave">特別休暇規程 第3条</option>
+            </select>
+            <label for="allow-search">規程検索ツール</label>
+            <select id="allow-search" name="allow-search">
+              <option value="no">許可しない</option>
+              <option value="yes">許可する</option>
+            </select>
+            <label for="max-searches">検索の上限</label>
+            <select id="max-searches" name="max-searches" disabled>
+              <option value="1">1回</option>
+              <option value="2">2回</option>
+            </select>
+          </div>
+          <button class="button" type="submit">模擬実行する</button>
+        </fieldset>
+      </form>
+      <div class="result" aria-live="polite" aria-atomic="true">
+        <h3 id="result-title">実行結果</h3>
+        <p id="result-answer">条件を選んで実行すると、回答または保留の理由が表示されます。</p>
+        <ol id="result-trace" class="trace" hidden></ol>
+      </div>
+      <noscript><p>模擬実行には JavaScript が必要です。手順に沿って、条件を変えた場合の結果を読むこともできます。</p></noscript>
+
+      <h3>実際にモデルへ指示を渡す</h3>
+      <p>条件ごとに新しいAIチャットを開き、同じモデルに下の文章を貼り付けます。1回目は「［ここに規程を入れる。最初は空欄］」の行を削除し、2回目はその行を下にある第3条の全文に差し替えます。資料なしで回答を保留したか、資料ありで取得条件と出典を正しく示したかを比べます。</p>
+      <pre><code>以下の「規程」だけを根拠に、質問に日本語で答えてください。
+根拠がある場合は、出典の規程名と条番号を添えてください。
+根拠が足りない場合は「この資料からは判断できません」と伝え、
+総務窓口を案内してください。
+
+規程
+［ここに規程を入れる。最初は空欄］
+
+質問
+試用期間中に特別休暇を取れますか？</code></pre>
+      <p><strong>差し替える規程（架空）</strong>　特別休暇規程 第3条。試用期間中の社員も、所属長の承認を得て特別休暇を取得できる。</p>
+    </section>
+
+    <section aria-labelledby="development">
+      <h2 id="development">AI駆動開発に置き換えると</h2>
+      <p>「根拠がないときは回答を保留する機能を追加して、既存挙動をテストで確認する」が依頼の<strong>プロンプト</strong>です。既存の回答処理とテストを<strong>コンテキスト</strong>として渡します。編集範囲とテストコマンドを決めた<strong>ハーネス</strong>上で、実装・テスト・修正の<strong>ループ</strong>を回します。テストの成否から修正と人のレビューへ分岐する流れが<strong>グラフ</strong>です。</p>
+      <p><a href="./">全体マップに戻る</a></p>
+    </section>
+  </main>
+  <footer class="wrap">公式資料の確認日 <time datetime="2026-12-09">2026年12月9日</time></footer>
+</body>
+</html>

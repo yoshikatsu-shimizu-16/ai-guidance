@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="AI駆動開発とAI組み込みを、顧客案件での判断と実習を通して学ぶ実践ガイド。">
+  <title>顧客案件で使う AI エンジニアリング実践ガイド</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <a class="skip" href="#main">本文へ</a>
+  <header class="site-header">
+    <nav class="wrap" aria-label="主なページ">
+      <a class="brand" href="./">ai-guidance</a>
+      <a href="./" aria-current="page">全体マップ</a>
+      <a href="foundations.html">基礎と実習</a>
+    </nav>
+  </header>
+  <main id="main" class="wrap">
+    <h1>顧客案件で使う<br>AI エンジニアリング実践ガイド</h1>
+    <p class="lead">普段のAI活用を、顧客に説明できる設計判断と、チームで再現できる開発手順にするためのガイドです。</p>
+    <p><a class="button" href="foundations.html">5つの基礎概念と実習を読む <span aria-hidden="true">→</span></a></p>
+
+    <section aria-labelledby="map">
+      <h2 id="map">学習の全体マップ</h2>
+      <figure class="map">
+        <div class="map-step"><strong>共通基礎</strong><span>プロンプト・コンテキスト・ハーネス・ループ・グラフ</span></div>
+        <div class="map-fork">
+          <div class="map-step"><strong>AI駆動開発</strong><span>AIに開発作業を任せ、変更を確認する</span></div>
+          <div class="map-step"><strong>AI組み込み</strong><span>AI機能を設計し、品質を測る</span></div>
+        </div>
+        <div class="map-step"><strong>顧客案件への適用</strong><span>効果を測り、本番移行を判断する</span></div>
+        <figcaption>共通基礎から二つの実践に進み、顧客案件での判断につなげます。</figcaption>
+      </figure>
+      <div class="paths">
+        <article>
+          <h3>AI駆動開発</h3>
+          <p>案件の要望を、AIが取り組める単位に分けます。受け入れ条件とテストを用意し、人が差分を確認してマージを判断します。</p>
+          <p><strong>作るもの</strong> タスク依頼票、プロジェクト指示、差分レビュー記録。</p>
+        </article>
+        <article>
+          <h3>AI組み込み</h3>
+          <p>モデルが参照する資料と呼べる機能を設計します。根拠不足や処理失敗への対応も含めて評価します。</p>
+          <p><strong>作るもの</strong> 構成図、評価データ、リリース判定表。</p>
+        </article>
+      </div>
+    </section>
+
+    <section aria-labelledby="case">
+      <h2 id="case">通しで使う題材</h2>
+      <p>社員が社内規程について質問し、出典付きの回答を得られる架空の問い合わせ支援を扱います。対象業務は総務への一次問い合わせです。文書に根拠がなければ、回答を保留して総務窓口を案内します。</p>
+      <p>開発側では機能の変更をどう依頼・検証するかを学び、製品側では文書検索と回答・保留の判断を設計します。案件への適用では、問い合わせ対応時間と誤案内の件数を追い、本番移行の条件を顧客と決めます。</p>
+    </section>
+
+    <section aria-labelledby="sequence">
+      <h2 id="sequence">読む順番</h2>
+      <ol class="reading-order">
+        <li><a href="foundations.html">5つの基礎概念とミニハンズオン</a> <span>公開中</span></li>
+        <li>AIに渡すタスク依頼と、実装・レビュー <span>追加予定</span></li>
+        <li>文書検索と根拠付き回答の実装 <span>追加予定</span></li>
+        <li>評価データとモデル選定 <span>追加予定</span></li>
+        <li>概念実証（PoC）の報告と本番移行の判断 <span>追加予定</span></li>
+      </ol>
+    </section>
+  </main>
+  <footer class="wrap"><a href="https://github.com/yoshikatsu-shimizu-16/ai-guidance">GitHub リポジトリ</a></footer>
+</body>
+</html>
