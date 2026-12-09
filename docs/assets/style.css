@@ -705,7 +705,7 @@ footer {
   border-top: var(--rule-hair) solid var(--color-rule-2);
 }
 
-.harness-steps ol, .workshop-tools, .workshop-sources ul {
+.harness-steps ol, .workshop-sources ul {
   padding-inline-start: var(--space-lg);
   margin-block: var(--space-md);
 }
@@ -732,3 +732,30 @@ footer {
 .workshop-table tbody th { width: 25%; }
 .workshop-hint { margin-top: var(--space-lg); }
 .workshop-hint summary { cursor: pointer; text-decoration: underline; text-decoration-color: var(--color-accent); }
+
+.workshop-sub-link {
+  margin-inline-start: var(--space-md);
+  font-size: var(--text-sm);
+}
+
+.workshop-flow {
+  margin-block: var(--space-lg);
+  padding: var(--space-md) var(--space-lg);
+  border-top: var(--rule-bar) solid var(--color-ink);
+  background: var(--color-sheet);
+}
+
+.workshop-flow-steps {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-md) var(--gap-columns);
+}
+
+.harness-steps .workshop-flow-steps li { margin-top: 0; }
+.workshop-flow-steps strong, .workshop-flow-steps span { display: block; }
+.workshop-flow-steps span { color: var(--color-muted); font-size: var(--text-sm); }
+
+@media (max-width: 40rem) {
+  .workshop-flow { padding: var(--space-md); }
+  .workshop-flow-steps { grid-template-columns: minmax(0, 1fr); }
+}
