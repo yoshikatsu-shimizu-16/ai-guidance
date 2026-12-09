@@ -1,0 +1,38 @@
+[
+ {
+  "mode": "redesign",
+  "depth": "full",
+  "scope": "site",
+  "shape": "Marquee Hero / Long Document",
+  "theme": "Almanac",
+  "axes": "mid/grotesk-sans/chromatic-magenta",
+  "hero": "Stage",
+  "nav": "masthead",
+  "footer": "letter close",
+  "imagery": "Diagrams from the existing curriculum",
+  "photos": [],
+  "entry": "heading and exercise action",
+  "fingerprint": {
+   "hero": "Stage",
+   "nav": "masthead",
+   "footer": "letter close",
+   "entry": "heading",
+   "firstSection": "comparison",
+   "imagery": "diagrams"
+  },
+  "sections": [
+   "learning map",
+   "track comparison",
+   "case study",
+   "chapter index",
+   "search graph",
+   "glossary",
+   "lab",
+   "development checklist"
+  ],
+  "signature": "forked learning map and regulation search loop",
+  "waived": [],
+  "prompt": "Redesign the Japanese AI engineering guide with Hallmark",
+  "date": "2026-12-09"
+ }
+]

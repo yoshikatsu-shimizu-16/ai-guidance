@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="プロンプト、コンテキスト、ハーネス、ループ、グラフを社内規程検索のミニハンズオンで学ぶ。">
   <title>5つの基礎概念とミニハンズオン | ai-guidance</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@500;600;700&amp;family=Newsreader:opsz,wght@6..72,400;6..72,500&amp;display=swap">
   <link rel="stylesheet" href="assets/style.css">
   <script src="assets/lab.js" defer></script>
 </head>
@@ -17,17 +18,40 @@
       <a href="foundations.html" aria-current="page">基礎と実習</a>
     </nav>
   </header>
-  <main id="main" class="wrap">
-    <h1>AIが仕事を進める<br>5つの基礎概念</h1>
-    <p class="lead">架空の社内規程を使い、モデルへの指示から、回答を出すか保留するかを決める処理までをたどります。</p>
-    <nav class="section-links" aria-label="このページの目次">
-      <a href="#concepts">5つの用語</a>
-      <a href="#flow">処理の図</a>
-      <a href="#lab">ミニハンズオン</a>
-      <a href="#development">開発での使い方</a>
-    </nav>
+  <main id="main" class="wrap foundations">
+    <div class="hero lesson-hero">
+      <div class="intro-copy">
+        <h1>AIが仕事を進める<br>5つの基礎概念</h1>
+        <p class="lead">架空の社内規程を使い、モデルへの指示から、回答を出すか保留するかを決める処理までをたどります。</p>
+        <div class="section-links">
+          <a class="button" href="#lab">ミニハンズオン</a>
+          <nav aria-label="このページの目次">
+            <a href="#concepts">5つの用語</a>
+            <a href="#flow">処理の図</a>
+            <a href="#development">開発での使い方</a>
+          </nav>
+        </div>
+      </div>
 
-    <section aria-labelledby="concepts">
+      <section class="flow-sheet" aria-labelledby="flow">
+        <figure class="graph">
+          <h2 id="flow">規程検索のグラフ</h2>
+          <div class="graph-main">
+            <div class="graph-node">質問と最初に渡す規程</div>
+            <span class="connector" aria-hidden="true"></span>
+            <div class="graph-node decision">アプリが根拠となる条文を確認</div>
+          </div>
+          <ul class="branches">
+            <li><span>根拠あり</span><strong>回答と出典を表示</strong></li>
+            <li class="loop-row"><span>根拠不足・検索を許可・上限未満</span><strong>検索して条文確認へ戻る</strong></li>
+            <li><span>根拠不足・検索の許可なしまたは上限到達</span><strong>保留して総務を案内</strong></li>
+          </ul>
+          <figcaption>条文確認と検索の間を繰り返す部分がループです。実習では、検索上限とツールの許可をアプリが管理します。</figcaption>
+        </figure>
+      </section>
+    </div>
+
+    <section class="chapter glossary" aria-labelledby="concepts">
       <h2 id="concepts">5つの用語</h2>
       <dl class="concepts">
         <div>
@@ -60,24 +84,7 @@
       <p class="sources">実行環境と制御フローの参考資料。 <a href="https://openai.com/index/harness-engineering/">OpenAI のハーネス設計事例</a>、<a href="https://openai.com/index/unrolling-the-codex-agent-loop/">Codex のエージェントループ</a>、<a href="https://www.anthropic.com/research/building-effective-agents">Anthropic のワークフローとエージェント</a>、<a href="https://docs.cloud.google.com/architecture/choose-design-pattern-agentic-ai-system">Google Cloud の設計パターン</a>。</p>
     </section>
 
-    <section aria-labelledby="flow">
-      <h2 id="flow">規程検索のグラフ</h2>
-      <figure class="graph">
-        <div class="graph-main">
-          <div class="graph-node">質問と最初に渡す規程</div>
-          <span class="connector" aria-hidden="true">→</span>
-          <div class="graph-node decision">アプリが根拠となる条文を確認</div>
-        </div>
-        <ul class="branches">
-          <li><span>根拠あり</span><strong>回答と出典を表示</strong></li>
-          <li><span>根拠不足・検索を許可・上限未満</span><strong>検索して条文確認へ戻る</strong></li>
-          <li><span>根拠不足・検索の許可なしまたは上限到達</span><strong>保留して総務を案内</strong></li>
-        </ul>
-        <figcaption>条文確認と検索の間を繰り返す部分がループです。実習では、検索上限とツールの許可をアプリが管理します。</figcaption>
-      </figure>
-    </section>
-
-    <section aria-labelledby="lab">
+    <section class="chapter lab" aria-labelledby="lab">
       <h2 id="lab">ミニハンズオン</h2>
       <p>質問は<strong>「試用期間中に特別休暇を取れますか？」</strong>です。実習は架空の規程と固定ルールで動く模擬実行です。結果はブラウザ内で計算します。モデルへの指示を試す手順も下に用意しました。</p>
       <ol>
@@ -85,40 +92,43 @@
         <li><strong>「最初に渡す規程」を「特別休暇規程 第3条」に変更。</strong> 検索を許可しないまま実行します。「所属長の承認があれば取得できる」と答え、出典に第3条が出ることを確認します。</li>
         <li><strong>「文書なし」に戻し、検索を「許可する」に変更。</strong> 「検索の上限」が1回なら総則だけを取得して保留し、2回なら総則に続いて第3条を取得して回答します。それぞれの上限で実行し、経過を比べます。</li>
       </ol>
-      <form id="lab-form">
-        <fieldset>
-          <legend>実行条件</legend>
-          <div class="fields">
-            <label for="initial-doc">最初に渡す規程</label>
-            <select id="initial-doc" name="initial-doc">
-              <option value="none">文書なし</option>
-              <option value="general">就業規則 総則</option>
-              <option value="leave">特別休暇規程 第3条</option>
-            </select>
-            <label for="allow-search">規程検索ツール</label>
-            <select id="allow-search" name="allow-search">
-              <option value="no">許可しない</option>
-              <option value="yes">許可する</option>
-            </select>
-            <label for="max-searches">検索の上限</label>
-            <select id="max-searches" name="max-searches" disabled>
-              <option value="1">1回</option>
-              <option value="2">2回</option>
-            </select>
-          </div>
-          <button class="button" type="submit">模擬実行する</button>
-        </fieldset>
-      </form>
-      <div class="result" aria-live="polite" aria-atomic="true">
-        <h3 id="result-title">実行結果</h3>
-        <p id="result-answer">条件を選んで実行すると、回答または保留の理由が表示されます。</p>
-        <ol id="result-trace" class="trace" hidden></ol>
+      <div class="lab-workbench">
+        <form id="lab-form">
+          <fieldset>
+            <legend>実行条件</legend>
+            <div class="fields">
+              <label for="initial-doc">最初に渡す規程</label>
+              <select id="initial-doc" name="initial-doc">
+                <option value="none">文書なし</option>
+                <option value="general">就業規則 総則</option>
+                <option value="leave">特別休暇規程 第3条</option>
+              </select>
+              <label for="allow-search">規程検索ツール</label>
+              <select id="allow-search" name="allow-search">
+                <option value="no">許可しない</option>
+                <option value="yes">許可する</option>
+              </select>
+              <label for="max-searches">検索の上限</label>
+              <select id="max-searches" name="max-searches" disabled>
+                <option value="1">1回</option>
+                <option value="2">2回</option>
+              </select>
+            </div>
+            <button class="button" type="submit">模擬実行する</button>
+          </fieldset>
+        </form>
+        <div class="result" aria-live="polite" aria-atomic="true">
+          <h3 id="result-title">実行結果</h3>
+          <p id="result-answer">条件を選んで実行すると、回答または保留の理由が表示されます。</p>
+          <ol id="result-trace" class="trace" hidden></ol>
+        </div>
       </div>
       <noscript><p>模擬実行には JavaScript が必要です。手順に沿って、条件を変えた場合の結果を読むこともできます。</p></noscript>
 
-      <h3>実際にモデルへ指示を渡す</h3>
-      <p>条件ごとに新しいAIチャットを開き、同じモデルに下の文章を貼り付けます。1回目は「［ここに規程を入れる。最初は空欄］」の行を削除し、2回目はその行を下にある第3条の全文に差し替えます。資料なしで回答を保留したか、資料ありで取得条件と出典を正しく示したかを比べます。</p>
-      <pre><code>以下の「規程」だけを根拠に、質問に日本語で答えてください。
+      <div class="model-exercise">
+        <h3>実際にモデルへ指示を渡す</h3>
+        <p>条件ごとに新しいAIチャットを開き、同じモデルに下の文章を貼り付けます。1回目は「［ここに規程を入れる。最初は空欄］」の行を削除し、2回目はその行を下にある第3条の全文に差し替えます。資料なしで回答を保留したか、資料ありで取得条件と出典を正しく示したかを比べます。</p>
+        <pre><code>以下の「規程」だけを根拠に、質問に日本語で答えてください。
 根拠がある場合は、出典の規程名と条番号を添えてください。
 根拠が足りない場合は「この資料からは判断できません」と伝え、
 総務窓口を案内してください。
@@ -128,12 +138,18 @@
 
 質問
 試用期間中に特別休暇を取れますか？</code></pre>
-      <p><strong>差し替える規程（架空）</strong>　特別休暇規程 第3条。試用期間中の社員も、所属長の承認を得て特別休暇を取得できる。</p>
+        <p><strong>差し替える規程（架空）</strong>　特別休暇規程 第3条。試用期間中の社員も、所属長の承認を得て特別休暇を取得できる。</p>
+      </div>
     </section>
 
-    <section aria-labelledby="development">
+    <section class="chapter development" aria-labelledby="development">
       <h2 id="development">AI駆動開発に置き換えると</h2>
-      <p>「根拠がないときは回答を保留する機能を追加して、既存挙動をテストで確認する」が依頼の<strong>プロンプト</strong>です。既存の回答処理とテストを<strong>コンテキスト</strong>として渡します。編集範囲とテストコマンドを決めた<strong>ハーネス</strong>上で、実装・テスト・修正の<strong>ループ</strong>を回します。テストの成否から修正と人のレビューへ分岐する流れが<strong>グラフ</strong>です。</p>
+      <ol class="development-order">
+        <li>「根拠がないときは回答を保留する機能を追加して、既存挙動をテストで確認する」が依頼の<strong>プロンプト</strong>です。</li>
+        <li>既存の回答処理とテストを<strong>コンテキスト</strong>として渡します。</li>
+        <li>編集範囲とテストコマンドを決めた<strong>ハーネス</strong>上で、実装・テスト・修正の<strong>ループ</strong>を回します。</li>
+        <li>テストの成否から修正と人のレビューへ分岐する流れが<strong>グラフ</strong>です。</li>
+      </ol>
       <p><a href="./">全体マップに戻る</a></p>
     </section>
   </main>
